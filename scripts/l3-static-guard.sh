@@ -12,8 +12,12 @@ need_file README.md
 need_file LICENSE
 need_file SECURITY.md
 need_file CONTRIBUTING.md
-need_file docs/STANDARDS.md
-need_file docs/LANGUAGE_POLICY.md
+need_file docs/README.md
+need_file docs/assurance/STANDARDS.md
+need_file docs/assurance/LANGUAGE_POLICY.md
+need_file docs/assurance/QUALITY_GATES.md
+need_file docs/assurance/INVARIANTS.md
+need_file docs/assurance/ASSURANCE_CASE.md
 need_file src/l3.ads
 need_file src/l3-names.ads
 need_file src/l3-names.adb
@@ -23,8 +27,8 @@ need_file src/l3_cli.adb
 
 rg -n "SPDX-License-Identifier: GPL-2.0-only" src LICENSE >/dev/null
 rg -n "chasebryan" CONTRIBUTING.md .github/CODEOWNERS >/dev/null
-rg -n "CISA|FBI|NSA|NIST" docs/STANDARDS.md >/dev/null
-rg -n "Ada/SPARK first" docs/LANGUAGE_POLICY.md >/dev/null
+rg -n "CISA|FBI|NSA|NIST" docs/assurance/STANDARDS.md >/dev/null
+rg -n "Ada/SPARK first" docs/assurance/LANGUAGE_POLICY.md >/dev/null
 
 if find src docs -type f \( -name '*.c' -o -name '*.cc' -o -name '*.cpp' -o -name '*.h' \) | rg . >/dev/null; then
   echo "C/C++ files require an explicit language-policy waiver before entering l3." >&2

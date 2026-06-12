@@ -20,10 +20,10 @@ that address instead.
 
 ## Acceptance Gate
 
-Every change should run:
+Every change should run the portable lane:
 
 ```sh
-make guard
+make quality-static
 ```
 
 When an Ada toolchain is available, also run:
@@ -35,6 +35,8 @@ make test
 
 ## Scope Gate
 
-New trusted-path code must satisfy [docs/LANGUAGE_POLICY.md](docs/LANGUAGE_POLICY.md).
-New security claims must update [docs/STANDARDS.md](docs/STANDARDS.md) and
+New trusted-path code must satisfy
+[docs/assurance/LANGUAGE_POLICY.md](docs/assurance/LANGUAGE_POLICY.md).
+New security claims must update
+[docs/assurance/STANDARDS.md](docs/assurance/STANDARDS.md) and
 [SECURITY.md](SECURITY.md).

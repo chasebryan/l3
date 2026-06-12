@@ -6,17 +6,21 @@ ifeq ($(UNAME_S),Darwin)
 BUILD_ENV := SDKROOT=$(MACOS_SDK) LIBRARY_PATH=$(MACOS_SDK)/usr/lib
 endif
 
-.PHONY: all build guard test clean
+.PHONY: all build guard quality-static quality test clean
 
 all: build
 
 build:
 	$(BUILD_ENV) alr build
 
-guard:
-	./scripts/l3-static-guard.sh
+guard: quality-static
 
-test: guard
+quality-static:
+	./scripts/l3-quality-gate.sh
+
+quality: quality-static build test
+
+test: quality-static
 	./scripts/l3-smoke.sh
 
 clean:

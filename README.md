@@ -42,13 +42,17 @@ l3 destroy work
 This checkout contains an Ada project file and Alire metadata.
 
 ```sh
-make guard
+make quality-static
 make build
 make test
+make quality
 ```
 
-`make guard` runs without an Ada compiler. `make build` requires an Ada toolchain
-available through Alire/GNAT.
+`make quality-static` runs without an Ada compiler. `make quality` runs the full
+local lane and requires an Ada toolchain available through Alire/GNAT.
+
+See [docs/README.md](docs/README.md) and
+[docs/assurance/QUALITY_GATES.md](docs/assurance/QUALITY_GATES.md).
 
 ## License
 

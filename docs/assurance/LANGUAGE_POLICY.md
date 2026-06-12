@@ -39,7 +39,7 @@ boundary eventually requires C, the C code must be:
 
 ## Waiver Format
 
-Language waivers belong in `docs/WAIVERS.md` and must include:
+Language waivers belong in `docs/assurance/WAIVERS.md` and must include:
 
 - file or module,
 - reason,

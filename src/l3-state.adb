@@ -50,12 +50,17 @@ package body L3.State is
       return Join (Systems_Root, L3.Names.Image (System));
    end System_Path;
 
+   function Objects_Path (System : L3.Names.Name) return String is
+   begin
+      return Join (System_Path (System), "objects");
+   end Objects_Path;
+
    function Object_Path
      (System : L3.Names.Name;
       Object : L3.Names.Name) return String
    is
    begin
-      return Join (System_Path (System), L3.Names.Image (Object));
+      return Join (Objects_Path (System), L3.Names.Image (Object));
    end Object_Path;
 
    procedure Ensure_Storage is
@@ -68,6 +73,27 @@ package body L3.State is
          Dirs.Create_Path (Systems_Root);
       end if;
    end Ensure_Storage;
+
+   function System_Count return Natural is
+      Search : Dirs.Search_Type;
+      Dir_Entry : Dirs.Directory_Entry_Type;
+      Count : Natural := 0;
+   begin
+      Ensure_Storage;
+      Dirs.Start_Search
+        (Search    => Search,
+         Directory => Systems_Root,
+         Pattern   => "*",
+         Filter    => Directory_Filter);
+
+      while Dirs.More_Entries (Search) loop
+         Dirs.Get_Next_Entry (Search, Dir_Entry);
+         Count := Count + 1;
+      end loop;
+
+      Dirs.End_Search (Search);
+      return Count;
+   end System_Count;
 
    procedure Require_System (System : L3.Names.Name) is
    begin
@@ -86,7 +112,12 @@ package body L3.State is
          raise Error;
       end if;
 
+      if System_Count >= L3.Max_Systems then
+         raise Error;
+      end if;
+
       Dirs.Create_Path (Path);
+      Dirs.Create_Path (Objects_Path (System));
       IO.Create (File, IO.Out_File, Join (Path, "manifest"));
       IO.Put_Line (File, "name=" & L3.Names.Image (System));
       IO.Put_Line (File, "authority=operator-explicit");
@@ -147,7 +178,7 @@ package body L3.State is
       Dirs.Start_Search
         (Search    => Search,
          Directory => Systems_Root,
-         Pattern   => "",
+         Pattern   => "*",
          Filter    => Directory_Filter);
 
       while Dirs.More_Entries (Search) loop
@@ -171,8 +202,8 @@ package body L3.State is
       Require_System (System);
       Dirs.Start_Search
         (Search    => Search,
-         Directory => System_Path (System),
-         Pattern   => "",
+         Directory => Objects_Path (System),
+         Pattern   => "*",
          Filter    => File_Filter);
 
       while Dirs.More_Entries (Search) loop
