@@ -1,0 +1,10 @@
+SPDX-License-Identifier: GPL-2.0-only
+
+l3 is licensed under the GNU General Public License version 2 only
+(`GPL-2.0-only`), matching the primary project-code license posture of the Linux
+kernel.
+
+The full GPL-2.0 text should be distributed with release artifacts as COPYING.
+Until a full COPYING file is added, the canonical license text is:
+
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt

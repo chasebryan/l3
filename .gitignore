@@ -1,0 +1,9 @@
+build/
+alire/
+config/
+.l3-state/
+.l3-test-state/
+*.ali
+*.o
+*.stderr
+*.stdout

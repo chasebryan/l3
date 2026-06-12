@@ -1,0 +1,9 @@
+name = "l3_substrate"
+version = "0.1.0-dev"
+description = "Ada-first high-assurance minimalist system substrate"
+licenses = "GPL-2.0-only"
+authors = ["chasebryan"]
+maintainers = ["chasebryan <chasebryan@users.noreply.github.com>"]
+maintainers-logins = ["chasebryan"]
+project-files = ["l3.gpr"]
+executables = ["l3"]

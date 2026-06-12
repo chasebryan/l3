@@ -1,0 +1,15 @@
+name: guard
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ripgrep
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - name: Run static guard
+        run: ./scripts/l3-static-guard.sh
